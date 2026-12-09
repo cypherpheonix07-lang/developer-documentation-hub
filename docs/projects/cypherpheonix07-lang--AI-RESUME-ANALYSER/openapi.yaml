@@ -1,0 +1,47 @@
+openapi: 3.0.0
+info:
+  title: AI Resume Analyser API
+  description: API for resume parsing, embedding, and semantic matching.
+  version: 1.0.0
+paths:
+  /resumes/upload:
+    post:
+      summary: Upload a resume for analysis
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: Upload successful, returns jobId
+  /resumes/{id}/status:
+    get:
+      summary: Get resume processing status
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Returns status and parsed results
+  /resumes/match:
+    post:
+      summary: Match candidates against job description
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                description:
+                  type: string
+      responses:
+        '200':
+          description: Returns ranked matches from Vector DB
