@@ -1,0 +1,28 @@
+
+site_name: Developer Documentation Hub
+
+site_description: Central documentation for all projects
+
+theme:
+  name: material
+  features:
+    - navigation.instant
+    - navigation.sections
+    - navigation.expand
+    - search.suggest
+    - search.highlight
+
+plugins:
+  - search
+
+docs_dir: docs
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Projects: projects/index.md
