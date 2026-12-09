@@ -1,0 +1,56 @@
+
+name: Documentation Synchronization
+
+on:
+  workflow_dispatch:
+
+  schedule:
+    - cron: "0 2 * * *"
+
+  push:
+    branches:
+      - main
+    paths:
+      - repositories.json
+      - scripts/**
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout central repository
+        uses: actions/checkout@v4
+
+      - name: Install Git
+        run: sudo apt-get update && sudo apt-get install -y git
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Synchronize documentation
+        run: python scripts/sync_docs.py
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Commit documentation
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add docs/
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Automated documentation synchronization"
+            git push
+          fi
+
+      - name: Deploy documentation website
+        run: mkdocs gh-deploy --force
